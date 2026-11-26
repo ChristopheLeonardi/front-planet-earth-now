@@ -8,18 +8,20 @@ interface RichTextProps {
 
 const RichText: React.FC<RichTextProps> = ({ ck5_data }) => {
   const sanitizedHtml = useMemo(
-    () => DOMPurify.sanitize(ck5_data ?? ""),
+    () =>
+      DOMPurify.sanitize(ck5_data ?? "", {
+        ADD_ATTR: ["target", "rel"],
+      }),
     [ck5_data]
   );
+
   if (!sanitizedHtml) return null;
 
   return (
     <div
       className="rich-text-block ck5"
       dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
-    >
-
-    </div>
+    />
   );
 };
 
