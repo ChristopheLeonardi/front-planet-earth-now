@@ -101,11 +101,12 @@ const About = ({previewData=false}:any) => {
                 <Partenaires partenariatData={content.Partenaires} />
                 
                 {console.log(content)}
+        {content.trombinoscope &&
         <details className='page-content trombinoscope-container'>
 
             <summary>
                 <ArrowIcon color={"var(--white)"}/>
-                {content.trombinoscope.titre_trombinoscope && <TitreH2 titre={content.trombinoscope.titre_trombinoscope} sousTitre={content.trombinoscope.Soustitre_trombinoscope} />}
+                {content.trombinoscope && content.trombinoscope.titre_trombinoscope && <TitreH2 titre={content.trombinoscope.titre_trombinoscope} sousTitre={content.trombinoscope.Soustitre_trombinoscope} />}
             </summary>
                 {content.trombinoscope && (
                     <section className='trombinoscope page-content'>
@@ -139,11 +140,13 @@ const About = ({previewData=false}:any) => {
                     </section>
                 )}
                 </details>
-            <details className='page-content conseil-container'>
+}
+{content.conseil_administration &&
+<details className='page-content conseil-container'>
 
             <summary>
                 <ArrowIcon color={"var(--white)"}/>
-                {content.conseil_administration.titre_trombinoscope && <TitreH2 titre={content.conseil_administration.titre_trombinoscope} sousTitre={content.conseil_administration.Soustitre_trombinoscope} />}
+                {content.conseil_administration && content.conseil_administration.titre_trombinoscope && <TitreH2 titre={content.conseil_administration.titre_trombinoscope} sousTitre={content.conseil_administration.Soustitre_trombinoscope} />}
             </summary>
                 {content.conseil_administration && (
                     <section className='trombinoscope page-content'>
@@ -178,6 +181,7 @@ const About = ({previewData=false}:any) => {
                     </section>
                 )}
                 </details>
+}
                 {content.End_section && (
                     <section className='page-content'style={{ backgroundColor: content.background_color  ? content.background_color : "#ffffff" }}>
                         <article>

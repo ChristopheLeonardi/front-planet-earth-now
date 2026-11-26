@@ -34,12 +34,14 @@ const parseCSV = (csvText) => {
     return data;
 };
 
-const fetchCSVData = async (sheetId) => {
-  const csvUrl = `https://docs.google.com/spreadsheets/d/e/${sheetId}/pub?output=csv`; // Replace with your Google Sheets CSV file URL
+const fetchCSVData = async (sheetId, gid) => {
+  const csvUrl = `https://docs.google.com/spreadsheets/d/e/${sheetId}/pub?gid=${gid}&single=true&output=csv`; // Replace with your Google Sheets CSV file URL
 
   const request = axios.get(csvUrl);
   return await request.then(response => {
+    console.log(response); // Log the raw CSV data to the console
     const parsedCsvData = parseCSV(response.data);
+    console.log('Parsed CSV Data:', parsedCsvData); // Log the parsed data to the console
     return parsedCsvData
   });
 };

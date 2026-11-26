@@ -159,6 +159,11 @@ p, li{
 .spe-bandeau-accueil h2{
   margin-bottom: 0 !important;
 }
+.rich-text-block h2 a, .rich-text-block h3 a, .rich-text-block h4 a, .rich-text-block h5 a, .rich-text-block h6 a, .rich-text-block p a, .rich-text-block li a{
+  color: inherit;
+  text-decoration-color: var(--green-pen) !important;
+  text-decoration:underline;
+}
 @media screen and (max-width:768px){
   .bandeau-vertical{
     display: none;
@@ -167,4 +172,12 @@ p, li{
 
 .home .ck5 h3:first-child{
   margin-bottom: 0 !important;
+}
+
+/* Rich Text */
+.rich-text-block.ck5 figure.image{
+  margin: auto;
+}
+.rich-text-block.ck5 figcaption{
+  text-align: center;
 }

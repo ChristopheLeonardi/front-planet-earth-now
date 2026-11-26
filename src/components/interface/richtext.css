@@ -69,3 +69,7 @@ table.ck-table-resized, tr, td{
     margin-top: 0;
   }
 }
+
+.rich-text-block.ck5 figure.image{
+  margin: auto;
+}

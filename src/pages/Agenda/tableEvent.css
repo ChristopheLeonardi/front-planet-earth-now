@@ -200,22 +200,32 @@
   -ms-user-select: none;
   user-select: none;
 }
+.legend-type .worldday::before,
+.card.worldday,
 .legend-type .journeemondiale::before,
 .card.journeemondiale{
   background-color: #3BB1FF;
 }
-.legend-type .conference::before,
+.legend-type .conferences::before,
+.card.conference,
+.legend-type .conferences::before,
 .card.conference{
   background-color: #ba628e;
 }
+.legend-type .generalpublic::before,
+.card.generalpublic,
 .legend-type .grandpublic::before,
 .card.grandpublic{
   background-color: #F8B061;
 }
-.legend-type .salonprofessionnel::before,
+.legend-type .tradeshows::before,
+.card.tradeshow,
+.legend-type .salonsprofessionnels::before,
 .card.salonprofessionnel {
   background-color: #ee7963;
 }
+.legend-type .festivals::before,
+.card.festival,
 .legend-type .festival::before,
 .card.festival{
   background-color: #80c6af;

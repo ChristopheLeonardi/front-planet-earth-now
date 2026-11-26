@@ -84,12 +84,19 @@ const Event = () => {
         setLoading(false);
       });
   }, [lang]);
-
-  useEffect(() => {
     const sheetId = '2PACX-1vSzOGPtK-2UxPAF2Y0rJk2k2L_oZOJaOiK42bKM3V6T4I0S88hr7X_Rw0LBcnlXHsiBdtw3-Al_3Kw9';
 
+    const SHEET_GIDS: Record<string, string> = {
+      fr: '1524864979', // internet
+      en: '590202305', // internet EN
+    };
+
+  useEffect(() => {
+    const locale:string = lang[0];
+    const getGidForLocale = (locale:string) => SHEET_GIDS[locale] ?? SHEET_GIDS.fr;
+    const gid = getGidForLocale(locale);
     googleSheetServices
-      .fetchCSVData(sheetId)
+      .fetchCSVData(sheetId, gid)
       .then((res:any) => {
         //const filtered = res;
         const filtered = filterEvent(res);
@@ -100,7 +107,7 @@ const Event = () => {
         setError(error);
         setLoading(false);
       });
-  }, []);
+  }, [lang]);
 
   if (loading) {
     return <div>Chargement en cours...</div>;
@@ -115,7 +122,7 @@ const Event = () => {
       {content && sheetData.length > 0 && (
         <>
           <EnteteAction content={content} />
-          <TableEvent content={sheetData} />
+          <TableEvent content={sheetData} filterData={content}/>
         </>
       )}
     </section>

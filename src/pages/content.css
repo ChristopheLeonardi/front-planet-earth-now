@@ -218,8 +218,8 @@ video{
   }
   
   .media-module img{
-    max-height: 60vh;
-    border-radius: 16px;
+/*     max-height: 60vh;
+ */    border-radius: 16px;
     width: 100%;
     margin: auto;
     object-fit: cover;
